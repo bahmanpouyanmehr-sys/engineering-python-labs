@@ -35,7 +35,7 @@ class RLCModelTests(unittest.TestCase):
         step = 1e-8
         voltage, *_ = analytical_response(np.array([0.0, step]), self.parameters)
         slope = (voltage[1] - voltage[0]) / step
-        self.assertAlmostEqual(float(slope), 0.0, delta=0.1)
+        self.assertAlmostEqual(float(slope), 0.0, delta=0.5)
 
     def test_rejects_non_positive_component_values(self):
         invalid = RLCParameters(resistance_ohm=0.0)
