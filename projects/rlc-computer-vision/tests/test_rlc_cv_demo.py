@@ -3,13 +3,18 @@
 Run from the repository root:
     python -m unittest discover -s projects/rlc-computer-vision/tests -v
 """
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-from rlc_cv_demo import (
+# Make the sibling demo module importable when unittest starts in this folder.
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_DIR))
+
+from rlc_cv_demo import (  # noqa: E402
     PlotCalibration,
     RLCParameters,
     analytical_response,
@@ -38,7 +43,7 @@ class RLCModelTests(unittest.TestCase):
             analytical_response(np.array([0.0, 1e-3]), invalid)
 
     def test_rejects_critically_damped_or_overdamped_case(self):
-        # With L=10 mH and C=10 uF, Rcrit = 2*sqrt(L/C) = 63.245... ohm.
+        # For L=10 mH and C=10 uF, critical resistance is about 63.25 ohm.
         invalid = RLCParameters(resistance_ohm=100.0)
         with self.assertRaises(ValueError):
             analytical_response(np.array([0.0, 1e-3]), invalid)
